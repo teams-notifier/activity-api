@@ -129,3 +129,13 @@ To update a message, send a `PATCH /api/v1/message` with one of the previous pay
 ### Delete a message
 
 Just send a `DELETE /api/v1/message` without the `conversation_token` but the provided `message_id`.
+
+## Tests
+
+The suite runs inside the built image, so it sees the dependency set that ships (same as CI):
+
+```bash
+docker build -t app:test .
+docker run --rm -v "$PWD":/src:ro -w /src -e VERSION=0.0.0-test --entrypoint sh app:test \
+  -c 'pip install -q --user --break-system-packages -r requirements-dev.txt && python -m pytest -p no:cacheprovider'
+```
